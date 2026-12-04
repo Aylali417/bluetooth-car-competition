@@ -3,7 +3,8 @@
 > 面向「26 秋蓝牙小车」的一套完整实现：手机 App 通过 HC-05 经典蓝牙 SPP 发单字符指令，
 > STM32F103C8T6 解析后驱动 **两片 TB6612FNG** 控制 **四个 TT 减速电机**，实现前进、后退、
 > 原地转向、弧线转弯与 V0~V9 调速。本 README 是**整个工程的总说明**，覆盖硬件、固件、App 与结构；
-> 各组员的分工明细见 [`README/README硬件.md`](../README/README硬件.md) 与
+> 成员分工见 [第 10 节](#10-成员贡献与文档索引)，硬件与 App 的明细分别见
+> [`README/README硬件.md`](../README/README硬件.md) 与
 > [`README/蓝牙小车后端.md`](../README/蓝牙小车后端.md)。
 
 ```
@@ -101,7 +102,7 @@ SPP 是可靠传输（蓝牙底层自带重传），单字符延迟最低。运�
 
 ## 4. 硬件设计
 
-> 硬件部分由组员完成，详细分工与缺陷修复见 [`README/README硬件.md`](../README/README硬件.md)。
+> 硬件部分由刘佳丽完成，详细分工与缺陷修复见 [`README/README硬件.md`](../README/README硬件.md)。
 
 ### 4.1 核心器件
 
@@ -255,12 +256,23 @@ HAL_Init → SystemClock_Config(72MHz) → MX_GPIO / MX_TIM3 / MX_USART1
 
 ---
 
-## 10. 文档与分工索引
+## 10. 成员贡献与文档索引
 
-| 文档 | 内容 | 负责 |
+### 10.1 成员分工
+
+| 成员 | 负责模块 | 完成的工作 | 对应文件 |
+|---|---|---|---|
+| 刘佳丽 | hardware | 原理图与外设接线、最小系统与小车外围两工程合并、全板网络统一与缺陷修复、PCB 板框 / 布局 / 布线 / 覆铜 | [`hardware/schematic/`](hardware/schematic)、[`hardware/drawing/外设接线逻辑.docx`](hardware/drawing/外设接线逻辑.docx)、[`README/README硬件.md`](../README/README硬件.md) |
+| 张艺嘉 | structure | 车身 3D 建模与 3D 打印底盘（四版模型迭代）、结构设计说明文档 | [`structure/3d_model/`](structure/3d_model)、[`structure/drawing/结构，蓝牙小车(2).docx`](structure/drawing/结构，蓝牙小车(2).docx) |
+| 李若熙 | stm32 | STM32CubeIDE 工程搭建、TIM3 四路 PWM + 8 路方向 GPIO 驱动、单字符蓝牙指令解析与协议派发、V0~V9 调速与弧线差速、串口中断接收健壮性（ORE 恢复）、上电逐通道自检 | [`software/stm32/bleche/`](software/stm32/bleche) |
+| 曹乐薰 | app | Android 控制端开发：已配对设备连接页、横屏控制台、按住生效方向键、200ms 心跳、V0~V9 调速滑条、退后台 / 断线自动停车 | [`software/app/`](software/app)、[`README/蓝牙小车后端.md`](../README/蓝牙小车后端.md) |
+
+### 10.2 文档索引
+
+| 文档 | 内容 | 负责人 |
 |---|---|---|
 | 本文件 `README.md` | 工程总览：硬件 + 固件 + App + 结构 | 汇总 |
-| [`README/README硬件.md`](../README/README硬件.md) | 原理图、PCB 画板、网络统一与缺陷修复 | 硬件组员 |
-| [`README/蓝牙小车后端.md`](../README/蓝牙小车后端.md) | App + 固件（早期两轮版本）的设计与编译说明 | 软件组员 |
-| `hardware/drawing/外设接线逻辑.docx` | 外设接线逻辑 | 硬件组员 |
-| `structure/drawing/结构，蓝牙小车(2).docx` | 机械结构设计 | 结构组员 |
+| [`README/README硬件.md`](../README/README硬件.md) | 原理图、PCB 画板、网络统一与缺陷修复 | 刘佳丽 |
+| [`README/蓝牙小车后端.md`](../README/蓝牙小车后端.md) | App + 固件（早期两轮版本）的设计与编译说明 | 曹乐薰 |
+| [`hardware/drawing/外设接线逻辑.docx`](hardware/drawing/外设接线逻辑.docx) | 外设接线逻辑 | 刘佳丽 |
+| [`structure/drawing/结构，蓝牙小车(2).docx`](structure/drawing/结构，蓝牙小车(2).docx) | 机械结构设计 | 张艺嘉 |
