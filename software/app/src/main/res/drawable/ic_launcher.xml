@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 简单的矢量图标：蓝底 + 白色小车。
+     想换队徽可以直接替换这个文件，或在 Android Studio 里右键 res → New → Image Asset。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path
+        android:fillColor="#2F80ED"
+        android:pathData="M0,0h108v108h-108z" />
+
+    <!-- 车身 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M26,68 L30,52 C31,47 35,44 40,44 L68,44 C73,44 77,47 78,52 L82,68 L82,78 L74,78 L74,74 L34,74 L34,78 L26,78 Z" />
+
+    <!-- 车窗 -->
+    <path
+        android:fillColor="#2F80ED"
+        android:pathData="M38,52 L46,52 L46,60 L35,60 Z M52,52 L70,52 L74,60 L52,60 Z" />
+
+    <!-- 车轮 -->
+    <path
+        android:fillColor="#0F1419"
+        android:pathData="M38,74 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" />
+    <path
+        android:fillColor="#0F1419"
+        android:pathData="M70,74 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" />
+</vector>
